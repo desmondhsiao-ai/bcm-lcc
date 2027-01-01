@@ -132,11 +132,14 @@ accounts are deferred to a later version.
 
 ## Design: A2UI-style declarative templates
 
-A template is one small declarative JSON document — product, regions with
+A template is one declarative JSON document — product, regions with
 normalised coordinates, and check criteria — rendered by a generic renderer.
-No iframe, no WebView, small payloads, usable on old phones and poor
-connectivity. Templates are portable files: export a `.json`, send it to a
-colleague, import it on their phone. The app shows the payload size of every
+No iframe, no WebView, usable on old phones and poor connectivity. Templates
+are portable files: download a `.template.json` (the Demo Example included),
+send it to a colleague, import it on their phone — the reference photos are
+embedded in the file, so the frames and the photos they sit on travel
+together, and importing restores both. Older template files without
+embedded photos still import. The app shows the payload size of every
 template.
 
 ## Running as a static app (GitHub Pages)
