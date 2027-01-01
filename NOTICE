@@ -12,9 +12,12 @@ You may obtain a copy of the License at
 Third-party components loaded at runtime (not redistributed in this
 repository): Tesseract.js (Apache License 2.0) for on-device OCR,
 loaded from the jsDelivr CDN or imported on the device from a Reader
-DB .zip package; and, only when a non-English interface language is
-chosen and the phone is online, the Google Translate widget script
-from translate.google.com, which translates the page on the device.
+DB .zip package; and, only when an interface language that is not
+built into the app is chosen and the phone is online, the Google
+Translate widget script from translate.google.com, which translates
+the page on the device as a fallback. Traditional Chinese,
+Simplified Chinese, Polish, Ukrainian and Urdu translations are
+built into the app and work offline.
 
 Third-party components bundled into index.html: @zxing/library
 (Apache License 2.0) for on-device barcode decoding where the

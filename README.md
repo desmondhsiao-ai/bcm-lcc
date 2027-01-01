@@ -103,9 +103,12 @@ Settings holds five things only:
 - **Admin lock** — see below.
 - **Pre-fill** — name and job title, filled into a new check's "Your
   name" as "Name, Job title" (and into the skip confirmation).
-- **Interface language** — when the phone is online, Google Translate
-  puts the page into the chosen language; with no signal the choice is
-  saved on the device and applied when signal returns.
+- **Interface language** — Traditional Chinese, Simplified Chinese,
+  Polish, Ukrainian and Urdu are built into the app and work offline,
+  with no signal (Urdu reads right-to-left). Other languages use
+  Google Translate as a fallback and need signal; with no signal the
+  choice is saved on the device and applied when signal returns.
+  Product codes, dates and numbers stay as printed in every language.
 - **Camera grid** — the in-app camera grid and photo orientation,
   above.
 - **Interface colour** — Original (Pantone 116 C yellow, warm cream
