@@ -63,6 +63,22 @@ area. Results can be sent by email or WhatsApp, copied, or downloaded as CSV.
    signature) and drafts the output: send the PDF by WhatsApp or email via
    the share sheet, download it, or send the evidence image / text draft.
 
+## Finding a template (search and drop-down list)
+
+With more templates than fit on one screen, both places templates are
+picked have a "Search templates" box. On the Templates tab it filters
+the template cards as you type, and the "Jump to a template"
+drop-down list beside it scrolls straight to the chosen card and
+highlights it. In step 1 of a check, the same search sits above the
+"Select the product" drop-down list and filters its options; typing
+never changes the product by itself — the product already selected
+stays in the list until another one is picked. The search matches
+the product code, product name, frame labels and fixed values such
+as the barcode number; every word typed must match, in any order,
+ignoring case, accents and punctuation, and an exact product code
+comes first. "Clear" empties the search and brings the full list
+back.
+
 ## Camera grid
 
 Settings → Camera grid can switch photo-taking to a camera inside the
