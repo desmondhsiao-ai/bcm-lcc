@@ -62,8 +62,10 @@ area. Results can be sent by email or WhatsApp, copied, or downloaded as CSV.
    on Save template). It straightens tilt and repositions frames; it
    does not un-warp perspective, and it never runs silently before
    a verdict. Every control hugs the photo in one cluster —
-   Auto-straighten and Undo, then the frame menu, Prev / Next, the
-   Width / Height buttons and the rotation controls — and all the
+   Auto-straighten and Undo, then "Move photo only (frames stay
+   put)" and "Group frames and move together" (below), the frame
+   menu, Prev / Next, the Width / Height buttons and the rotation
+   controls — and all the
    small-print explanation sits below that cluster, folded into
    collapsibles ("Frame guide — N. …", "Frame help", "How
    auto-straighten works", and the per-photo frame-guides list above
@@ -71,7 +73,22 @@ area. Results can be sent by email or WhatsApp, copied, or downloaded as CSV.
    because it is the result. That matters when an old inspection
    report is opened again: the label may sit at a different scale or
    offset and auto-snap may not land the frames, so picking a frame
-   by hand stays one glance and one tap from the photo.
+   by hand stays one glance and one tap from the photo. When every
+   frame is off together — an old report at a different scale, or
+   the print shifted — two buttons sit under the photo in that
+   cluster. "Move photo only (frames stay put)" drags (one finger)
+   and resizes (two-finger pinch, or the − / + buttons) the photo
+   itself underneath the frames, so one drag lines every frame up
+   at once; Done keeps it, and "Cancel — photo back" puts the
+   photo back untouched. "Group frames and move together" groups
+   frames by tapping them (a ✓ on each grouped frame and a count of
+   how many are grouped, with "Select all frames" and "Clear
+   group"), then dragging any grouped frame moves the whole group
+   together, keeping their places relative to each other; "Undo move"
+   puts every frame back where it was before grouping, and
+   Done finishes. Both work on the check photo, on the verdict
+   adjust-and-recheck photo and in Edit template, and their help
+   sits in "Frame help" below the controls.
 5. The app checks every input against the frames and gives a PASS / FAIL /
    CHECK BY EYE verdict. The operator signs on the phone; the app generates
    a signed PDF report on the device (verdict, inputs, evidence photos,
