@@ -124,8 +124,8 @@ DB I/E tab, not in Settings.
 ## Admin password (v1)
 
 Template editing sits behind a simple admin password, set by the admin on
-first run and stored only as a salted hash in that device's browser storage —
-never in this repository. It is a gate against accidental edits, not real
+first run and stored only as a salted hash in that device's on-device
+database (IndexedDB, below) — never in this repository. It is a gate against accidental edits, not real
 security on a public app. Operators, QA and production staff do not log in;
 they enter their name or initials on each check for traceability. Real
 accounts are deferred to a later version.
@@ -141,10 +141,16 @@ template.
 
 ## Running as a static app (GitHub Pages)
 
-The client is self-contained. With no server it stores templates and check
-history in the browser's local storage and works from template files, so it
-can be hosted on GitHub Pages as a public app. This folder is that package,
-ready to publish as-is:
+The client is self-contained. With no server it keeps everything on the
+device in IndexedDB — templates (reference photos included), completed and
+unfinished checks, settings and the admin password record — and works from
+template files, so it can be hosted on GitHub Pages as a public app.
+IndexedDB has room for the photos; the browser's local storage (about
+5 MB) did not, and templates and settings could silently fail to save and
+be gone on the next visit. Anything an older version left in local storage
+is moved into IndexedDB on first load, never thrown away, and if a save
+ever cannot be kept the app now says so on screen instead of claiming
+success. This folder is that package, ready to publish as-is:
 
 - `index.html` — the whole app as one file (CSS, JS, the BCM LCC logo and
   the example photos inlined; generated from the client build —
