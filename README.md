@@ -91,9 +91,16 @@ area. Results can be sent by email or WhatsApp, copied, or downloaded as CSV.
    sits in "Frame help" below the controls.
 5. The app checks every input against the frames and gives a PASS / FAIL /
    CHECK BY EYE verdict. The operator signs on the phone; the app generates
-   a signed PDF report on the device (verdict, inputs, evidence photos,
-   signature) and drafts the output: send the PDF by WhatsApp or email via
-   the share sheet, download it, or send the evidence image / text draft.
+   a signed PDF report on the device and drafts the output: send the PDF by
+   WhatsApp or email via the share sheet, download it, or send the evidence
+   image / text draft. The report text is printed once: heading details,
+   then the results grouped under Coding, Label and Barcode (a separator
+   line and heading per group, each line "item - reading - PASS / FAIL"),
+   then an Appendix with every check photo complete and uncropped, caption
+   below it and nothing drawn over it — the electronic version of the
+   physical bag print cut out and stuck on the paper report — and the
+   signature block (signature, signer, signing date/time) closing the
+   report with nothing below it.
 
 ## Finding a template (search and drop-down list)
 
