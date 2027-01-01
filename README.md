@@ -1,0 +1,174 @@
+# Label Coding Template Checker
+
+Copyright 2026 BIG COMPLEX MACHINE LTD
+
+Licensed under the Apache License, Version 2.0. See `LICENSE` and `NOTICE`.
+
+A factory QA tool for label and pack-coding checks. An administrator creates
+a template once — product code, a reference label / pack-coding photo, framed
+check areas, and pass/fail criteria (text, date, time, batch code, barcode).
+Colleagues then use the same template to photograph a pack, read each framed
+area on the device, and get a clear PASS / FAIL / CHECK BY EYE verdict per
+area. Results can be sent by email or WhatsApp, copied, or downloaded as CSV.
+
+## Operative workflow
+
+1. Select the product. A new check starts with the administrator's most
+   recently saved template already selected — on a fresh install that is
+   the built-in Demo Example (a fictional product, EXAMPLE Frozen
+   Garden Peas 500g: twelve frames — 4 pack coding, 7 case label,
+   1 pack barcode — on generated reference images). Picking another
+   product still wins.
+2. Enter the check date and time.
+3. Fill in the run fields the template requires — batch number, production
+   date, freezing date, packing date.
+4. Photograph each category in template order: coding, label, barcode, plus
+   any custom "other" category (e.g. outer case). The administrator uploads
+   one reference photo per category and frames the check areas on it —
+   frames drag to move and resize by their corner/edge handles. In Edit
+   template a different photo can be sent in from the phone at any time
+   ("Send a different photo from phone", e.g. one received by WhatsApp;
+   the frames stay where they are, ready to check against the new photo),
+   the reference photo zooms like a check photo (pinch or the − / +
+   buttons, up to 400%, frames zooming with it over the same print), and
+   "Adjust photo to grid lines" moves and resizes the photo itself under
+   the frames until the pack lines up with the camera grid (below) —
+   every frame moves with the photo, so lining up once here puts the
+   frames in the right place when the operator lines the pack up on the
+   same lines in the camera, instead of moving every frame. On a dense
+   label, one frame can be shown on its own — the rest hidden — while it
+   is moved and resized, by the administrator and by the operator alike.
+   On the pack-coding and label check photos the frame menu defaults to
+   "All N frames (show only)": every frame is shown, but touching one
+   selects and moves nothing — one finger scrolls the page (or pans the
+   photo once zoomed in). Two fingers pinch to zoom, and the frames zoom
+   with the photo, staying on the same print; zooming alone changes
+   nothing that is read. To adjust a frame, pick it in the menu
+   ("Only …") or step with Prev / Next — then one finger drags it, and
+   its handles or the Width / Height buttons set that one frame's size
+   on its own. After taking a check photo, the
+   "Auto-straighten + snap frames to print" pill sits directly under
+   the photo: one tap reads the whole photo once with the Reader DB,
+   turns it level by the tilt of the printed lines and pulls each
+   frame onto the nearest line of print (barcode frames stay put;
+   Undo puts frames and rotation back, and after a verdict it forces
+   a Recheck like any frame move). Edit template has the same snap
+   for the reference photo ("Snap frames to print (OCR)", kept only
+   on Save template). It straightens tilt and repositions frames; it
+   does not un-warp perspective, and it never runs silently before
+   a verdict.
+5. The app checks every input against the frames and gives a PASS / FAIL /
+   CHECK BY EYE verdict. The operator signs on the phone; the app generates
+   a signed PDF report on the device (verdict, inputs, evidence photos,
+   signature) and drafts the output: send the PDF by WhatsApp or email via
+   the share sheet, download it, or send the evidence image / text draft.
+
+## Camera grid
+
+Settings → Camera grid can switch photo-taking to a camera inside the
+app (a web app cannot draw a grid over the phone's own camera app; the
+phone camera stays the default). The viewfinder shows three lines: a
+left edge line 5% in from the left, a right edge line 5% in from the
+right, and a baseline / bottom edge line 5% up from the bottom. Line
+the pack up between the edge lines with its bottom on the baseline,
+then take the photo — the same lines "Adjust photo to grid lines"
+shows in Edit template. Photos can be landscape (the default, a wide
+4:3 frame, phone turned sideways) or portrait (a tall 3:4 frame),
+chosen in Settings or in the camera itself; the choice is kept on the
+device, and the grid is the same 5% lines either way. "Take photo" is
+one long pill across the middle of the camera screen, with "Use system
+camera app" underneath it for the phone's own camera (no grid) — that
+is also the fallback if the in-app camera cannot open.
+
+## Settings
+
+Settings holds five things only:
+
+- **Admin lock** — see below.
+- **Pre-fill** — name and job title, filled into a new check's "Your
+  name" as "Name, Job title" (and into the skip confirmation).
+- **Interface language** — when the phone is online, Google Translate
+  puts the page into the chosen language; with no signal the choice is
+  saved on the device and applied when signal returns.
+- **Camera grid** — the in-app camera grid and photo orientation,
+  above.
+- **Interface colour** — Original (Pantone 116 C yellow, warm cream
+  tiles, black), Britain (white with black, deep navy and deep red),
+  Monochrome (white ground, black text, grey lines and grey small
+  text) and Dark (dark ground, cream text, yellow buttons). Verdict
+  chips and frame colours keep their pass/fail colours in every theme.
+
+Settings are kept on the device and ride along in the work-records
+backup `.zip`. The Reader DB and template import/export live in the
+DB I/E tab, not in Settings.
+
+## Admin password (v1)
+
+Template editing sits behind a simple admin password, set by the admin on
+first run and stored only as a salted hash in that device's browser storage —
+never in this repository. It is a gate against accidental edits, not real
+security on a public app. Operators, QA and production staff do not log in;
+they enter their name or initials on each check for traceability. Real
+accounts are deferred to a later version.
+
+## Design: A2UI-style declarative templates
+
+A template is one small declarative JSON document — product, regions with
+normalised coordinates, and check criteria — rendered by a generic renderer.
+No iframe, no WebView, small payloads, usable on old phones and poor
+connectivity. Templates are portable files: export a `.json`, send it to a
+colleague, import it on their phone. The app shows the payload size of every
+template.
+
+## Running as a static app (GitHub Pages)
+
+The client is self-contained. With no server it stores templates and check
+history in the browser's local storage and works from template files, so it
+can be hosted on GitHub Pages as a public app. This folder is that package,
+ready to publish as-is:
+
+- `index.html` — the whole app as one file (CSS, JS, the BCM LCC logo and
+  the example photos inlined; generated from the client build —
+  regenerate, don't hand-edit). The BCM LCC logo sits in the app's title
+  bar and doubles as the browser / home-screen icon.
+- `LICENSE` and `NOTICE` — Apache License 2.0, copyright BIG COMPLEX
+  MACHINE LTD. Keep them beside `index.html` at the repository root.
+- `README.md` — this file.
+
+1. Publish this folder to a GitHub Pages branch or `docs/` folder.
+2. First use needs the Reader DB (the Tesseract.js OCR engine, about
+   11 MB) installed once, by either route: download/renew online from
+   the CDN while there is signal, or import a Reader DB `.zip` package
+   with no signal at all — sent by WhatsApp as a document, saved to
+   Files (iPhone) or picked from the WhatsApp folder (Android), then
+   "Import DB (.zip)" in the DB I/E tab (the Reader DB card lives
+   there too). The package carries
+   `version.json` (version number + release date/time); the tile shows
+   the version, release date/time and import time. A connected phone
+   can make a package `.zip` to share onwards ("Make a Reader DB
+   .zip to share"). The same "Import DB (.zip)" also restores a
+   template DB `.zip` (`LCC_template_DB_...`, templates with reference
+   photos; an existing product code is updated) and a work records
+   backup `.zip` (`LCC_User..._DB_...`, completed and unfinished
+   checks; ones already on record are skipped) — the app tells the
+   three apart by their contents.
+   After that, reading and checking run on the device and photos never
+   leave it.
+3. The Demo Example on the Templates view is a demo only — a wholly
+   fictional product (EXAMPLE Frozen Garden Peas 500g; twelve frames
+   on generated pack-coding, case label and pack barcode reference
+   images, with fictional batch, dates and barcodes that still
+   decode), used as the default template until a template of your
+   own is saved; the built-in copy is session-only, never saved or
+   shared.
+
+Barcode areas are read on the device: the browser's built-in
+BarcodeDetector where available (Chrome on Android), otherwise a bundled
+ZXing decoder (@zxing/library) — so barcodes read on iPhone too, offline.
+Manual entry remains as fallback.
+
+## Modifications
+
+Per Apache License 2.0 §4(b), modified files must carry prominent notices
+stating that they were changed. Keep the copyright and licence header at the
+top of each source file and add a `Modified:` line describing the change.

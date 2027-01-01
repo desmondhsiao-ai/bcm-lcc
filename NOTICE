@@ -1,0 +1,21 @@
+Label Coding Template Checker
+Copyright 2026 BIG COMPLEX MACHINE LTD
+
+This product includes software developed by BIG COMPLEX MACHINE LTD.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Third-party components loaded at runtime (not redistributed in this
+repository): Tesseract.js (Apache License 2.0) for on-device OCR,
+loaded from the jsDelivr CDN or imported on the device from a Reader
+DB .zip package; and, only when a non-English interface language is
+chosen and the phone is online, the Google Translate widget script
+from translate.google.com, which translates the page on the device.
+
+Third-party components bundled into index.html: @zxing/library
+(Apache License 2.0) for on-device barcode decoding where the
+browser has no built-in BarcodeDetector.
