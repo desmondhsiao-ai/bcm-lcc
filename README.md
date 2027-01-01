@@ -39,16 +39,21 @@ area. Results can be sent by email or WhatsApp, copied, or downloaded as CSV.
    label, one frame can be shown on its own — the rest hidden — while it
    is moved and resized, by the administrator and by the operator alike.
    On the pack-coding and label check photos the frame menu defaults to
-   "All N frames (show only)": every frame is shown, but touching one
-   selects and moves nothing — one finger scrolls the page (or pans the
-   photo once zoomed in). Two fingers pinch to zoom, and the frames zoom
+   a full row of its own, in smaller type that wraps so every word
+   shows: "All N frames (show only), tap Prev or Next to select, move
+   and resize individual frame", with Prev and Next on the row below
+   it. Every frame is shown, but touching one selects and moves
+   nothing — one finger scrolls the page (or pans the photo once
+   zoomed in). Two fingers pinch to zoom, and the frames zoom
    with the photo, staying on the same print; zooming alone changes
    nothing that is read. To adjust a frame, pick it in the menu
    ("Only …") or step with Prev / Next — then one finger drags it, and
    its handles or the Width / Height buttons set that one frame's size
    on its own. After taking a check photo, the
    "Auto-straighten + snap frames to print" pill sits directly under
-   the photo: one tap reads the whole photo once with the Reader DB,
+   the photo, in smaller type on one line, with "Undo auto-align"
+   beside it on the same row when there is something to undo: one tap
+   reads the whole photo once with the Reader DB,
    turns it level by the tilt of the printed lines and pulls each
    frame onto the nearest line of print (barcode frames stay put;
    Undo puts frames and rotation back, and after a verdict it forces
@@ -56,7 +61,17 @@ area. Results can be sent by email or WhatsApp, copied, or downloaded as CSV.
    for the reference photo ("Snap frames to print (OCR)", kept only
    on Save template). It straightens tilt and repositions frames; it
    does not un-warp perspective, and it never runs silently before
-   a verdict.
+   a verdict. Every control hugs the photo in one cluster —
+   Auto-straighten and Undo, then the frame menu, Prev / Next, the
+   Width / Height buttons and the rotation controls — and all the
+   small-print explanation sits below that cluster, folded into
+   collapsibles ("Frame guide — N. …", "Frame help", "How
+   auto-straighten works", and the per-photo frame-guides list above
+   the photo); only the auto-align result line stays visible,
+   because it is the result. That matters when an old inspection
+   report is opened again: the label may sit at a different scale or
+   offset and auto-snap may not land the frames, so picking a frame
+   by hand stays one glance and one tap from the photo.
 5. The app checks every input against the frames and gives a PASS / FAIL /
    CHECK BY EYE verdict. The operator signs on the phone; the app generates
    a signed PDF report on the device (verdict, inputs, evidence photos,
