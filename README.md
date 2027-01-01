@@ -121,6 +121,56 @@ Settings are kept on the device and ride along in the work-records
 backup `.zip`. The Reader DB and template import/export live in the
 DB I/E tab, not in Settings.
 
+## DB I/E (database import / export)
+
+Everything moves between phones as a file, from the DB I/E tab.
+It is laid out in three groups, six numbered items, in this
+order:
+
+**Import**
+
+1. **Import a DB .zip (User Settings DB / Templates DB)** — one
+   picker for both DB .zip files; the app works out which it is
+   and imports it to the right place. A User Settings DB
+   (`LCC_User..._DB_...`) brings settings plus completed and
+   unfinished checks (checks already on record are skipped); a
+   Templates DB (`LCC_template_DB_...`) brings all templates
+   with their reference photos (a product code already here is
+   updated). A Reader DB .zip picked here is recognised too —
+   its own card is 5 below. Beside it, **Import a template
+   .json** imports one product's template file, reference
+   photos included.
+
+**Backup and export**
+
+2. **Backup and export User Settings DB (.zip)** — your
+   settings (pre-fill, language, camera grid, interface
+   colour, user UUID and Reader DB version record — not the
+   admin password) plus completed and unfinished checks on
+   this device, packed as one .zip (JSON + CSV + evidence
+   photos). This is the User Settings DB file that 1 imports
+   back. No password.
+3. **Backup and export ALL templates in 1 file (.zip)** —
+   administrator only: all templates with reference photos
+   and a manifest in one .zip, the Templates DB file that 1
+   imports back. The admin password must be re-entered to
+   export, even if Admin mode is already unlocked.
+4. **Export template of only 1 product (.json)** — search,
+   pick the one product from the drop-down list, and change
+   the file name if you like (`.template.json` is always the
+   ending). Its reference photos ride inside the .json, so
+   the one file is the whole standard.
+
+**Reader DB and app package**
+
+5. **Reader DB (offline OCR)** — the Tesseract.js reader:
+   import a Reader DB .zip package, renew it online, or make
+   a Reader DB .zip to share by WhatsApp to phones without
+   signal.
+6. **GitHub public app package** — this package: download
+   the Apache 2.0 `LICENSE`, `NOTICE` and `README.md` that
+   sit beside `index.html`.
+
 ## Admin password (v1)
 
 Template editing sits behind a simple admin password, set by the admin on
