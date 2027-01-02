@@ -121,6 +121,20 @@ PASS; a reading won this way carries the note "Read with
 dot-matrix enhancement (ink dots merged before reading)" — the
 dot-matrix reading is never silent.
 
+Separators get their own attempts. A slash or colon is only a few
+sparse dots, and the stronger dilation above can merge it into the
+neighbouring digits until it vanishes — the date then reads as
+digits alone ("31082027"). So after the first few strengths, if
+nothing has passed yet, the app also tries separator attempts:
+light dilation with radii taken from the ink-dot diameter itself,
+taller than wide so a diagonal slash (or a colon's two dots) joins
+up vertically without reaching sideways into the digits, and a
+small shear each way to stand slanted CIJ print upright so the
+separator reads as its own stroke. That reads the date in full,
+slashes included. The safeguard stays: if the digits match but no
+attempt can actually read the separators, the verdict is CHECK BY
+EYE — a separator is never invented to make a PASS.
+
 ## Finding a template (search and drop-down list)
 
 With more templates than fit on one screen, both places templates are
