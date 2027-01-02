@@ -102,6 +102,25 @@ area. Results can be sent by email or WhatsApp, copied, or downloaded as CSV.
    signature block (signature, signer, signing date/time) closing the
    report with nothing below it.
 
+## Dot-matrix (CIJ inkjet) pack coding
+
+CIJ inkjet coding — best-before dates, batch codes and pack times
+printed as separate ink dots rather than solid strokes — is read
+too. The raw crop is always read first, so solid print is
+untouched. Only when that does not pass and the crop actually
+looks like dot-matrix print (or the raw reading came back empty)
+does the app preprocess the crop before reading it again: an Otsu
+threshold separates ink from paper, dilation merges the
+neighbouring ink dots into solid strokes, the result is upscaled
+(and squeezed slightly horizontally, because dot-matrix
+characters are wide-spaced) and read as a single line, with a
+character whitelist for the frame's type (dates, times and batch
+codes). Several strengths are tried in turn, each judged by the
+normal PASS / FAIL / CHECK BY EYE logic, stopping at the first
+PASS; a reading won this way carries the note "Read with
+dot-matrix enhancement (ink dots merged before reading)" — the
+dot-matrix reading is never silent.
+
 ## Finding a template (search and drop-down list)
 
 With more templates than fit on one screen, both places templates are
