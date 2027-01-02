@@ -135,6 +135,20 @@ slashes included. The safeguard stays: if the digits match but no
 attempt can actually read the separators, the verdict is CHECK BY
 EYE — a separator is never invented to make a PASS.
 
+Framing and glare get their own handling too. A wide frame, or one
+that catches the neighbouring line's dot tops, can stop the date
+reading even when the print is clear, so attempts also run on the
+isolated main line — the line the frame is centred on, with wide
+margins and the neighbouring line trimmed away. Dot coding on a
+can bottom sits on curved, reflective metal where one global
+threshold loses the dots to glare, so a local-mean threshold is
+tried as well, with oversized non-dot ink (can rim, glare edges)
+dropped; a heading printed on the same line ("BBE DEC 2027") is
+recognised even when reading drops the spaces. Where glare has
+washed the dots out until only a fragment reads, the verdict is
+CHECK BY EYE — reframe closer with less glare, or confirm by eye —
+never a PASS the print did not earn.
+
 ## Finding a template (search and drop-down list)
 
 With more templates than fit on one screen, both places templates are
